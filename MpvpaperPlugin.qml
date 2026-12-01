@@ -7,6 +7,7 @@ import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
 import qs.Modals.FileBrowser
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -631,7 +632,7 @@ PluginComponent {
 
     // --- Bar pills ---
     horizontalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "wallpaper"
             color: root.paused ? Theme.surfaceVariantText : Theme.primary
             size: root.iconSize
@@ -639,7 +640,7 @@ PluginComponent {
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "wallpaper"
             color: root.paused ? Theme.surfaceVariantText : Theme.primary
             size: root.iconSize
@@ -663,7 +664,7 @@ PluginComponent {
                     radius: 14
                     color: settingsArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "settings"
                         size: 18
@@ -704,7 +705,7 @@ PluginComponent {
                         anchors.centerIn: parent
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: root.paused ? "play_arrow" : "pause"
                             color: root.paused ? Theme.primary : Theme.surfaceText
                             size: Theme.iconSize
@@ -763,7 +764,7 @@ PluginComponent {
                             anchors.rightMargin: Theme.spacingXS
                         }
 
-                        DankToggle {
+                        DToggle {
                             id: allMonSwitch
                             width: 52
                             height: 30
@@ -810,7 +811,7 @@ PluginComponent {
                                     radius: 14
                                     color: allMonBrowseArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
 
-                                    DankIcon {
+                                    DIcon {
                                         anchors.centerIn: parent
                                         name: "folder_open"
                                         size: 18
@@ -874,7 +875,7 @@ PluginComponent {
                                         radius: 14
                                         color: monBrowseArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
 
-                                        DankIcon {
+                                        DIcon {
                                             anchors.centerIn: parent
                                             name: "folder_open"
                                             size: 18

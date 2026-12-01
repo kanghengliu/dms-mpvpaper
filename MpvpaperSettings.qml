@@ -8,6 +8,7 @@ import qs.Widgets
 import qs.Services
 import qs.Modals.FileBrowser
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -60,7 +61,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: allMonitorsToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -85,7 +86,7 @@ PluginSettings {
         }
     }
 
-    DankDropdown {
+    DDropdown {
         width: parent.width
         options: root.monitors
         currentValue: root.selectedMonitor || "No monitors"
@@ -123,14 +124,14 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingM
 
-        DankTextField {
+        DTextField {
             id: pathField
             width: parent.width - browseButton.width - applyButton.width - clearButton.width - Theme.spacingM * 3
             placeholderText: "/home/user/Videos/wallpaper.mp4"
             text: getCurrentPath() || ""
         }
 
-        DankButton {
+        DButton {
             id: browseButton
             text: "Browse"
             onClicked: {
@@ -138,7 +139,7 @@ PluginSettings {
             }
         }
 
-        DankButton {
+        DButton {
             id: applyButton
             text: "Apply"
             enabled: pathField.text.trim() !== ""
@@ -147,7 +148,7 @@ PluginSettings {
             }
         }
 
-        DankButton {
+        DButton {
             id: clearButton
             text: "Clear"
             enabled: getCurrentPath() !== ""
@@ -184,7 +185,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: noAudioToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -223,7 +224,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: autoPauseToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -262,7 +263,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: loopToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -301,7 +302,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: panscanToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -351,7 +352,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankSlider {
+            DSlider {
                 id: panscanSlider
                 width: parent.width - 180 - Theme.spacingM - panscanValueText.width - Theme.spacingM
                 minimum: 0
@@ -414,7 +415,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: generateStaticWallpaperToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -464,7 +465,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankSlider {
+            DSlider {
                 id: screenshotDelaySlider
                 width: parent.width - 180 - Theme.spacingM - screenshotDelayValueText.width - Theme.spacingM
                 minimum: 0
@@ -516,7 +517,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankDropdown {
+            DDropdown {
                 width: parent.width - 180 - Theme.spacingM
                 compactMode: true
                 options: {
@@ -586,7 +587,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankToggle {
+            DToggle {
                 id: periodicRestartToggle
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -636,7 +637,7 @@ PluginSettings {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankSlider {
+            DSlider {
                 id: restartIntervalSlider
                 width: parent.width - 180 - Theme.spacingM - restartIntervalValueText.width - Theme.spacingM
                 minimum: 5
@@ -689,14 +690,14 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingM
 
-        DankTextField {
+        DTextField {
             id: customOptionsField
             width: parent.width - applyOptionsButton.width - Theme.spacingM
             placeholderText: "--hwdec=auto"
             text: loadValue("customMpvOptions", "")
         }
 
-        DankButton {
+        DButton {
             id: applyOptionsButton
             text: "Apply"
             onClicked: {
